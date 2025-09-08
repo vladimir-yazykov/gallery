@@ -1,6 +1,10 @@
 import { HARVARD_API_BASE_URL, HARVARD_API_KEY } from "@/slices/shared/config";
 import axios from "axios";
-import { APIObjectCriteria, APIObjectResponse } from "../model";
+import {
+  APIObjectCriteria,
+  APIObjectRecord,
+  APIObjectResponse,
+} from "../model";
 
 const client = axios.create({
   baseURL: HARVARD_API_BASE_URL,
@@ -14,6 +18,11 @@ export const HarvardAPI = {
     const { data } = await client.get<APIObjectResponse>("object", {
       params: criteria,
     });
+
+    return data;
+  },
+  async getObjectById(id: string) {
+    const { data } = await client.get<APIObjectRecord>(`object/${id}`);
 
     return data;
   },

@@ -82,6 +82,7 @@ export type APIObjectRecord = {
   groupcount: number;
   people: APIObjectPerson[];
   objectnumber: string;
+  objectid: number;
   colorcount: number;
   lastupdate: string;
   rank: number;
@@ -91,4 +92,6 @@ export type APIObjectRecord = {
   dateoffirstpageview: string;
   primaryimageurl: string;
   images: APIObjectImage[];
+  classification?: string;
+  culture?: string;
 };
